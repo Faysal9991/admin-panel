@@ -1,0 +1,42 @@
+[
+  {
+    "file": "contracts/openapi/identity.openapi.json",
+    "sha256": "a2a3170834685bb1686a8f24013557995771e24a98c4f4aed56796367f3afedb",
+    "unchangedSinceStart": true
+  },
+  {
+    "file": "contracts/openapi/common.openapi.json",
+    "sha256": "f28bdbcbd0e9f8285bf8cd078f3155f1cc5c320edee81ae6067769d7f7f89273",
+    "unchangedSinceStart": true
+  },
+  {
+    "file": "internal/modules/identity/types.go",
+    "sha256": "602f8cc2ea205ad4f03bba25b8113494883f3614e2c8287c3c2f820f303c48ef",
+    "unchangedSinceStart": true
+  },
+  {
+    "file": "internal/modules/identity/service.go",
+    "sha256": "2f687606d0fa9c88c3af27ddef481496e9d001833c7542ea215e15b0011416ea",
+    "unchangedSinceStart": true
+  },
+  {
+    "file": "internal/modules/identity/httpapi/handler.go",
+    "sha256": "f54da5146d1d760974c65bbe8307df6794c513d6d431543580425e9e9407029e",
+    "unchangedSinceStart": true
+  },
+  {
+    "file": "internal/modules/identity/postgres/repository.go",
+    "sha256": "22ae97806190db2b95822dfe9fef4df1870314f139aa5b7d8df2f2140ded7da9",
+    "unchangedSinceStart": true
+  },
+  {
+    "file": "database/queries/identity/identity.sql",
+    "sha256": "95b6742341f0fd4ad7099bd161c1679c03800a09033a21c9d06e954f7d86cfb2",
+    "unchangedSinceStart": true
+  },
+  {
+    "file": "internal/platform/response/response.go",
+    "sha256": "e998e4286264b09f9868fcfb4e0ede390fc89560388d4b577d0651847bb12856",
+    "unchangedSinceStart": true
+  }
+]

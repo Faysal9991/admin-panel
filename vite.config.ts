@@ -9,6 +9,7 @@ import { brand } from './src/config/brand'
 
 // https://vite.dev/config/
 export default defineConfig({
+  optimizeDeps: { include: ['@hookform/resolvers/zod'] },
   plugins: [
     {
       name: 'biho-brand',

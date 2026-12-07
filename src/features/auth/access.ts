@@ -14,8 +14,12 @@ export function safeReturnPath(value: unknown): string | undefined {
   return value
 }
 
-// Unconditional until real authentication (02B) and authority (02C) exist.
-// Mutating Zustand/browser storage never unlocks the protected layout.
+// Administrative destinations remain unavailable until Step 02C. The only
+// post-login destination in Step 02B is the own-identity holding page.
+export function holdingDestination(_value?: unknown): '/' {
+  return '/'
+}
+
 export function denyProtectedRoute(href: string): never {
   throw redirect({
     to: '/sign-in',

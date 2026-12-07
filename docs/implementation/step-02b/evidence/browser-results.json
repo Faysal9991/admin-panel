@@ -1,0 +1,42 @@
+{
+  "verification": "ISOLATED_BROWSER_FIXTURES_ONLY",
+  "connectedBackend": "NOT TESTED",
+  "url": "http://127.0.0.1:5174",
+  "checks": {
+    "layouts": "desktop/mobile light/dark; no overflow",
+    "validationAndErrors": "required fields; invalid credentials; password cleared; no raw exception",
+    "keyboardAndLoading": "keyboard submit; disabled loading; identity pending before holding",
+    "refreshRotation": "automatic expiry; one rotating refresh; fresh identity read",
+    "currentLogout": "confirmed acknowledgement",
+    "ordinaryAccount": "own holding only; /admin/users unavailable while authenticated",
+    "logoutAll": "cancel sends nothing; explicit confirmation required; acknowledgement distinct",
+    "reload": "requires authentication; non-secret installation remains stable",
+    "ambiguousRefresh": "lost response ends local access; no refresh replay",
+    "unconfirmedLogout": "local cleanup distinguished from server revocation"
+  },
+  "counts": {
+    "/api/v1/auth/password/login": 6,
+    "/api/v1/identity/me": 6,
+    "/api/v1/auth/refresh": 2,
+    "/api/v1/auth/logout": 2,
+    "/api/v1/auth/logout-all": 1
+  },
+  "storage": {
+    "localKeys": [
+      "biho.installation-id"
+    ],
+    "sessionKeys": [],
+    "installationValid": true
+  },
+  "unexpectedErrors": [],
+  "secretLeaks": false,
+  "expectedNetworkErrors": 3,
+  "screenshots": [
+    "light-desktop.png",
+    "dark-desktop.png",
+    "light-mobile.png",
+    "dark-mobile.png",
+    "safe-error-desktop.png",
+    "holding-desktop.png"
+  ]
+}

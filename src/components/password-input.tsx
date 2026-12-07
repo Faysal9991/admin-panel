@@ -31,6 +31,7 @@ export function PasswordInput({
         type='button'
         size='icon'
         variant='ghost'
+        aria-pressed={showPassword}
         disabled={disabled}
         className='absolute inset-e-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-md text-muted-foreground'
         onClick={() => setShowPassword((prev) => !prev)}

@@ -2,6 +2,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
 import { productionNavigation } from '@/config/navigation'
 import { createAppRouter } from '@/router'
+import { testIdentity, testTokens } from '@/test-utils/auth'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { useAuthStore } from '@/stores/auth-store'
@@ -15,11 +16,15 @@ describe('production route boundary', () => {
     'denies %s even if browser state is tampered with',
     async (path) => {
       useAuthStore.setState({
+        phase: 'verified',
+        identity: testIdentity,
         session: {
-          accessToken: 'synthetic',
-          refreshToken: 'synthetic',
+          accessToken: testTokens.access_token,
+          refreshToken: testTokens.refresh_token,
           installationId: 'a'.repeat(32),
           expiresAt: Date.now() + 10000,
+          accountId: 'a'.repeat(32),
+          familyExpiresAt: Date.now() + 20000,
         },
       })
       const router = createAppRouter(
@@ -34,11 +39,11 @@ describe('production route boundary', () => {
         </QueryClientProvider>
       )
       await expect
-        .element(screen.getByText('Administrator sign-in', { exact: true }))
+        .element(screen.getByRole('heading', { name: 'Welcome back' }))
         .toBeInTheDocument()
       expect(router.state.location.pathname).toBe('/sign-in')
       expect(document.querySelector('[data-sidebar="sidebar"]')).toBeNull()
-      expect(document.querySelector('input[type="password"]')).toBeNull()
+      expect(document.querySelector('input[type="password"]')).not.toBeNull()
       router.options.context.queryClient.clear()
     }
   )
@@ -97,12 +102,12 @@ describe('production route boundary', () => {
       </QueryClientProvider>
     )
     await expect
-      .element(screen.getByRole('heading', { level: 1 }))
-      .toHaveTextContent('Biho Live')
+      .element(screen.getByRole('heading', { level: 2 }))
+      .toHaveTextContent('Welcome back')
     await expect
-      .element(screen.getByText('Access restricted', { exact: true }))
+      .element(screen.getByRole('button', { name: 'Sign in', exact: true }))
       .toBeInTheDocument()
-    expect(document.querySelector('form')).toBeNull()
+    expect(document.querySelector('form')).not.toBeNull()
     const businessCalls = fetchSpy.mock.calls.filter(([url]) =>
       String(url).includes('/api/v1')
     )

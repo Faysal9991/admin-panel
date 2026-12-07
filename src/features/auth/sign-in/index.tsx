@@ -1,95 +1,67 @@
 import { brand } from '@/config/brand'
-import { LockKeyhole } from 'lucide-react'
-import { apiBaseFromEnvironment } from '@/lib/api/config'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ThemeSwitch } from '@/components/theme-switch'
+import { LoginForm } from './login-form'
 
 export function SignIn() {
-  let configurationError = false
-  try {
-    apiBaseFromEnvironment()
-  } catch {
-    configurationError = true
-  }
   return (
-    <div className='flex min-h-svh flex-col bg-background'>
-      <a href='#main' className='sr-only focus:not-sr-only focus:p-4'>
-        Skip to main content
-      </a>
-      <header className='border-b'>
-        <div className='mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-10'>
-          <div className='flex items-center gap-4'>
-            <span className='text-lg font-semibold tracking-tight'>
-              {brand.product}
-            </span>
-            <span className='hidden h-5 border-l sm:block' aria-hidden='true' />
-            <span className='hidden text-sm text-muted-foreground sm:block'>
-              Administration
-            </span>
-          </div>
-          <ThemeSwitch />
-        </div>
-      </header>
-      <main
-        id='main'
-        className='mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-2 lg:gap-24 lg:py-24'
+    <div className='grid min-h-svh grid-rows-[auto_1fr] bg-background lg:grid-cols-2 lg:grid-rows-1'>
+      <a
+        href='#login'
+        className='sr-only z-50 bg-background focus:not-sr-only focus:absolute focus:p-4'
       >
-        <section aria-labelledby='console-title' className='max-w-lg'>
-          <p className='mb-6 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase'>
-            Administration console
-          </p>
-          <h1
-            id='console-title'
-            className='text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl lg:text-6xl'
-          >
+        Skip to sign in
+      </a>
+      <aside className='flex flex-col bg-auth-panel px-6 py-6 text-auth-panel-foreground sm:px-10 lg:min-h-svh lg:px-16 lg:py-12'>
+        <div className='flex items-center justify-between gap-4'>
+          <span className='text-xl font-semibold tracking-tight'>
             {brand.product}
-            <br />
-            Administration.
-          </h1>
-          <p className='mt-6 max-w-sm text-base leading-7 text-muted-foreground'>
-            A dedicated workspace for authorized operations. Access is limited
-            to approved administrators.
-          </p>
-        </section>
-        <Card className='w-full max-w-md justify-self-start border shadow-sm lg:justify-self-end'>
-          <CardHeader className='gap-5 px-7 pt-8'>
-            <div className='flex items-center justify-between'>
-              <div className='flex size-11 items-center justify-center rounded-xl border bg-muted/40'>
-                <LockKeyhole className='size-5' aria-hidden='true' />
-              </div>
-              <Badge variant='outline' className='font-normal'>
-                Access restricted
-              </Badge>
-            </div>
-            <CardTitle className='text-xl tracking-tight'>
-              Administrator sign-in
-            </CardTitle>
-          </CardHeader>
-          <CardContent className='space-y-6 px-7 pb-8'>
-            {configurationError && (
-              <p role='alert' className='text-sm text-destructive'>
-                Service configuration requires attention. Please contact your
-                administrator.
-              </p>
-            )}
-            <p className='text-sm leading-6 text-muted-foreground'>
-              Sign-in is not available yet. Please contact your project
-              administrator for access information.
-            </p>
-            <div className='border-t pt-5 text-xs leading-5 text-muted-foreground'>
-              Your account credentials will only be requested when administrator
-              sign-in is available.
-            </div>
-          </CardContent>
-        </Card>
-      </main>
-      <footer className='border-t'>
-        <div className='mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-6 py-5 text-xs text-muted-foreground sm:px-10'>
-          <span>{brand.console}</span>
-          <span>Authorized access only</span>
+          </span>
+          <span className='rounded border border-auth-panel-border px-2.5 py-1 text-xs text-auth-panel-muted'>
+            Administration
+          </span>
         </div>
-      </footer>
+        <div className='hidden max-w-lg flex-1 flex-col justify-center py-20 lg:flex'>
+          <p className='mb-7 text-xs font-medium tracking-[0.18em] text-auth-panel-muted uppercase'>
+            Biho Live Admin Console
+          </p>
+          <h1 className='text-5xl leading-[1.12] font-semibold tracking-tight xl:text-6xl'>
+            Your workspace.
+            <br />A clear starting point.
+          </h1>
+          <div
+            className='my-9 h-1 w-10 rounded-full bg-auth-accent'
+            aria-hidden='true'
+          />
+          <p className='max-w-sm text-base leading-7 text-auth-panel-muted'>
+            Sign in to verify your identity and continue to your account.
+          </p>
+        </div>
+        <p className='hidden border-t border-auth-panel-border pt-6 text-xs text-auth-panel-muted lg:block'>
+          {brand.console}
+        </p>
+      </aside>
+      <section className='flex min-w-0 flex-col px-6 sm:px-10 lg:px-14'>
+        <header className='flex h-20 shrink-0 items-center justify-end'>
+          <ThemeSwitch />
+        </header>
+        <main
+          id='login'
+          className='mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-8 sm:py-12'
+        >
+          <div className='mb-9'>
+            <h2 className='text-3xl font-semibold tracking-tight'>
+              Welcome back
+            </h2>
+            <p className='mt-3 text-sm leading-6 text-muted-foreground'>
+              Use your existing Biho Live account to sign in.
+            </p>
+          </div>
+          <LoginForm />
+        </main>
+        <footer className='mx-auto w-full max-w-sm border-t py-6 text-xs leading-5 text-muted-foreground'>
+          Identity verification does not grant administrative access.
+        </footer>
+      </section>
     </div>
   )
 }

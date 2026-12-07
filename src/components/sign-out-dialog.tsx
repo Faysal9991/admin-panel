@@ -1,30 +1,29 @@
-import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import { useAuthStore } from '@/stores/auth-store'
+import { useStore } from 'zustand'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { useAuthController } from '@/features/auth/use-auth'
 
 interface SignOutDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-// Local cleanup only; no sign-out action is exposed in 02A.
-// Step 02B must revoke the server session before completing real logout.
 export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
+  const auth = useAuthController()
+  const phase = useStore(auth.store, (state) => state.phase)
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
-  const clearSession = useAuthStore((state) => state.clearSession)
   return (
     <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
-      title='Clear local session'
-      desc='Clear session information from this browser. This does not revoke a server session.'
-      confirmText='Clear session'
+      title='Sign out all sessions?'
+      desc='This requests revocation of every session for your account, including this browser.'
+      confirmText='Sign out all sessions'
+      destructive
+      isLoading={phase === 'signing-out'}
       handleConfirm={async () => {
-        await queryClient.cancelQueries()
-        clearSession()
-        queryClient.clear()
+        await auth.logout('all', true)
+        onOpenChange(false)
         await navigate({
           to: '/sign-in',
           search: { redirect: undefined },

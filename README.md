@@ -6,10 +6,10 @@ Zustand, Tailwind and shadcn/ui project.
 
 ## Current boundary
 
-Step 02A provides public access information, a closed protected-route boundary,
-in-memory session structure and tested API transport utilities. No real login,
-capability retrieval or business API call is connected. Sign-in intentionally
-remains unavailable. No preview bypass or demo dashboard is exposed.
+Step 02B implements password login, validated own identity, rotating memory-only
+sessions and server logout on the Step 02A foundation. Authentication opens only
+a holding screen. Administrative routes and capabilities remain unavailable.
+Connected non-production verification is pending; see the Step 02B report.
 
 ## Local development
 
@@ -35,7 +35,8 @@ See [.env.example](.env.example). VITE_API_BASE_URL may be `/api/v1` (same-origi
 or an HTTPS API origin with optional `/api/v1`. HTTP is accepted only for explicit
 localhost/127.0.0.1/IPv6-loopback development origins. Empty configuration makes no
 connection and guesses no backend address. No proxy or backend CORS is configured
-by Step 02A; an operator must supply the intended integration arrangement later.
+by this implementation; an operator must supply the approved integration arrangement.
+Credential submission also requires a secure browser context (HTTPS or loopback).
 
 VITE values are public browser data. Never place database, provider, encryption,
 Google-private, LiveKit, storage or push credentials in them.
@@ -52,8 +53,9 @@ integers. Unsafe int64, fractional and exponent tokens fail closed. It is not a
 lossless parser; a dependency proposal/approval is needed before supporting those
 values. Outbound unsafe numbers and bigint are rejected without coercion.
 
-There is no token persistence. Protected access is unconditionally denied until
-real authentication and effective authority are implemented. Requests default to
+There is no token persistence; reload requires sign-in. Only validated own identity
+can reach the holding screen; business routes require future effective authority.
+Authentication adapters supply strict Identity schemas. Requests default to
 no retries; explicitly opted-in transient GET/HEAD retries are bounded. Mutations
 cannot opt into retries. No backend integration occurs at startup.
 
@@ -61,6 +63,7 @@ cannot opt into retries. No backend integration occurs at startup.
 
 - Step 01: [audit package](docs/audit/step-01/README.md).
 - Step 02A: [implementation and acceptance](docs/implementation/step-02a/README.md).
+- Step 02B: [authentication implementation and acceptance](docs/implementation/step-02b/README.md).
 - Original feature patterns: [archived examples](examples/shadcn-admin/README.md).
 
 Archived examples are outside the application, production routing, typecheck,

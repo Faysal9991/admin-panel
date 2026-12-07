@@ -17,6 +17,8 @@ describe('in-memory session foundation', () => {
       refreshToken: 'synthetic-refresh',
       installationId: 'a'.repeat(32),
       expiresAt: 1,
+      accountId: 'a'.repeat(32),
+      familyExpiresAt: 2,
     }
     useAuthStore.setState({ session: syntheticSession })
     expect(local).not.toHaveBeenCalled()

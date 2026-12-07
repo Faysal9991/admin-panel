@@ -1,0 +1,10 @@
+src/lib/cookies.ts:2: * Cookie utility functions using manual document.cookie approach
+src/lib/cookies.ts:14:  const value = `; ${document.cookie}`
+src/lib/cookies.ts:33:  document.cookie = `${name}=${value}; path=/; max-age=${maxAge}`
+src/lib/cookies.ts:42:  document.cookie = `${name}=; path=/; max-age=0`
+src/components/config-drawer.tsx:146:        aria-label={`${item.label} option preview`}
+src/features/auth/session-lifecycle.tsx:17:        event.storageArea === localStorage &&
+src/features/auth/installation.ts:9:      const existing = localStorage.getItem(INSTALLATION_KEY)
+src/features/auth/installation.ts:18:      localStorage.setItem(INSTALLATION_KEY, value)
+src/features/auth/installation.ts:20:      if (localStorage.getItem(INSTALLATION_KEY) !== value) throw new Error()
+src/components/ui/sidebar.tsx:83:      document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
