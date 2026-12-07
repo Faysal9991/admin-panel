@@ -1,56 +1,51 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
+import { useAuthStore } from '@/stores/auth-store'
+import { createAppQueryClient } from '@/lib/api/query-client'
 import { SignOutDialog } from './sign-out-dialog'
 
 const navigate = vi.fn()
-const reset = vi.fn()
-
-const MOCK_HREF = 'https://app.test/dashboard?tab=1'
-
-vi.mock('@/stores/auth-store', () => ({
-  useAuthStore: () => ({
-    auth: { reset },
-  }),
+vi.mock('@tanstack/react-router', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tanstack/react-router')>()),
+  useNavigate: () => navigate,
 }))
+beforeEach(() => vi.clearAllMocks())
 
-vi.mock('@tanstack/react-router', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@tanstack/react-router')>()
-  return {
-    ...actual,
-    useNavigate: () => navigate,
-    useLocation: () => ({ href: MOCK_HREF }),
-  }
-})
-
-describe('SignOutDialog', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
+it('clears local session and sensitive cached data without claiming server revocation', async () => {
+  const client = createAppQueryClient()
+  client.setQueryData(['sensitive'], { private: true })
+  useAuthStore.setState({
+    session: {
+      accessToken: 'synthetic',
+      refreshToken: 'synthetic',
+      installationId: 'a'.repeat(32),
+      expiresAt: 1,
+    },
   })
-
-  it('calls auth.reset and navigates to sign-in with current location as redirect', async () => {
-    const { getByRole } = await render(
+  const screen = await render(
+    <QueryClientProvider client={client}>
       <SignOutDialog open onOpenChange={vi.fn()} />
+    </QueryClientProvider>
+  )
+  await expect
+    .element(
+      screen.getByText(
+        'Clear session information from this browser. This does not revoke a server session.'
+      )
     )
-
-    await userEvent.click(getByRole('button', { name: /^Sign out$/i }))
-
-    expect(reset).toHaveBeenCalledOnce()
+    .toBeInTheDocument()
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Clear session', exact: true })
+  )
+  await vi.waitFor(() =>
     expect(navigate).toHaveBeenCalledWith({
       to: '/sign-in',
-      search: { redirect: MOCK_HREF },
+      search: { redirect: undefined },
       replace: true,
     })
-  })
-
-  it('does not call reset or navigate when Cancel is clicked', async () => {
-    const { getByRole } = await render(
-      <SignOutDialog open onOpenChange={vi.fn()} />
-    )
-
-    await userEvent.click(getByRole('button', { name: /^Cancel$/i }))
-
-    expect(reset).not.toHaveBeenCalled()
-    expect(navigate).not.toHaveBeenCalled()
-  })
+  )
+  expect(useAuthStore.getState().session).toBeNull()
+  expect(client.getQueryData(['sensitive'])).toBeUndefined()
 })

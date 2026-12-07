@@ -5,10 +5,18 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import { playwright } from '@vitest/browser-playwright'
+import { brand } from './src/config/brand'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
+    {
+      name: 'biho-brand',
+      transformIndexHtml: (html) =>
+        html
+          .replaceAll('__APP_TITLE__', brand.title)
+          .replaceAll('__APP_DESCRIPTION__', brand.description),
+    },
     tanstackRouter({
       target: 'react',
       autoCodeSplitting: true,
@@ -22,6 +30,7 @@ export default defineConfig({
     },
   },
   test: {
+    include: ['src/**/*.test.{ts,tsx}'],
     silent: 'passed-only',
     unstubEnvs: true,
     browser: {

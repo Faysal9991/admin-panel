@@ -1,0 +1,9 @@
+$ vitest run --browser.headless
+
+ RUN  v4.1.4 /Users/neoscoder/shadcn-admin
+
+
+ Test Files  14 passed (14)
+      Tests  164 passed (164)
+   Start at  13:08:03
+   Duration  4.58s (transform 0ms, setup 0ms, import 4.86s, tests 4.02s, environment 0ms)

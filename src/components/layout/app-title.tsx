@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { brand } from '@/config/brand'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
@@ -25,8 +26,8 @@ export function AppTitle() {
               onClick={() => setOpenMobile(false)}
               className='grid flex-1 text-start text-sm leading-tight'
             >
-              <span className='truncate font-bold'>Shadcn-Admin</span>
-              <span className='truncate text-xs'>Vite + ShadcnUI</span>
+              <span className='truncate font-bold'>{brand.product}</span>
+              <span className='truncate text-xs'>Administration</span>
             </Link>
             <ToggleSidebar />
           </div>

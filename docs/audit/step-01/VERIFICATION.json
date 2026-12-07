@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dhaka",
+  "contracts": 11,
+  "documented_operations": 178,
+  "admin_path_operations": 62,
+  "runtime_operations": 178,
+  "local_ref_occurrences": 3230,
+  "unresolved_refs": [],
+  "documented_routes_without_registration": [],
+  "runtime_routes_without_contract": [],
+  "duplicate_operation_ids": 0,
+  "document_count": 97,
+  "checks": {
+    "original_frontend_files_unchanged": true,
+    "only_frontend_audit_documents_added": true,
+    "markdown_local_links_checked": 296,
+    "broken_local_links": [],
+    "git_diff_check": "PASS",
+    "runtime_tests": "NOT RUN",
+    "full_openapi_validation": "NOT RUN",
+    "production_or_database_access": "NONE",
+    "backend_writes_by_audit": "NONE",
+    "backend_changes_observed_during_audit": "EXTERNAL; see worktree_comparison"
+  },
+  "worktree_comparison": {
+    "frontend": {
+      "modified_since_baseline": [],
+      "removed_since_baseline": [],
+      "added_since_baseline": [
+        "docs/audit/step-01/API_INVENTORY.md",
+        "docs/audit/step-01/AUTH_AND_AUTHORIZATION.md",
+        "docs/audit/step-01/BACKEND_AUDIT.md",
+        "docs/audit/step-01/FEATURE_COVERAGE.md",
+        "docs/audit/step-01/FRONTEND_AUDIT.md",
+        "docs/audit/step-01/README.md",
+        "docs/audit/step-01/RISKS_AND_ACCEPTANCE.md",
+        "docs/audit/step-01/SOURCE_EVIDENCE.md",
+        "docs/audit/step-01/VERIFICATION.json"
+      ],
+      "head_now": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+      "status_now": "?? docs/audit/step-01/API_INVENTORY.md\n?? docs/audit/step-01/AUTH_AND_AUTHORIZATION.md\n?? docs/audit/step-01/BACKEND_AUDIT.md\n?? docs/audit/step-01/FEATURE_COVERAGE.md\n?? docs/audit/step-01/FRONTEND_AUDIT.md\n?? docs/audit/step-01/README.md\n?? docs/audit/step-01/RISKS_AND_ACCEPTANCE.md\n?? docs/audit/step-01/SOURCE_EVIDENCE.md\n?? docs/audit/step-01/VERIFICATION.json\n"
+    },
+    "backend": {
+      "modified_since_baseline": [
+        "contracts/openapi/README.md",
+        "contracts/openapi/delivery.openapi.json",
+        "contracts/openapi/realtime.openapi.json",
+        "docs/IMPLEMENTATION_ROADMAP.md",
+        "docs/api/ERROR_CODES.md",
+        "docs/architecture/DATABASE_DESIGN.md",
+        "docs/architecture/SYSTEM_ARCHITECTURE.md",
+        "docs/business/BUSINESS_RULES.md",
+        "docs/business/FEATURE_COVERAGE_MATRIX.md",
+        "docs/business/PERMISSION_MATRIX.md",
+        "internal/modules/messenger/httpapi/handler.go",
+        "internal/modules/messenger/messenger.go",
+        "internal/modules/messenger/postgres/store.go",
+        "tests/integration/messenger_test.go"
+      ],
+      "removed_since_baseline": [],
+      "added_since_baseline": [
+        "contracts/openapi/fixtures/messenger.json",
+        "contracts/openapi/messenger.openapi.json",
+        "contracts/openapi/validate_messenger.py",
+        "docs/architecture/MESSENGER_CALL_EXTENSION_POINTS.md",
+        "docs/decisions/0024-private-messenger-phase1.md"
+      ],
+      "head_now": "5b77997517b6d3f0ebceb1f7c0982d5bb4985521",
+      "status_now": " M cmd/api/main.go\n M contracts/openapi/README.md\n M contracts/openapi/delivery.openapi.json\n M contracts/openapi/realtime.openapi.json\n M database/queries/delivery/delivery.sql\n M database/queries/realtime/realtime.sql\n M docs/IMPLEMENTATION_ROADMAP.md\n M docs/api/ERROR_CODES.md\n M docs/architecture/DATABASE_DESIGN.md\n M docs/architecture/SYSTEM_ARCHITECTURE.md\n M docs/business/BUSINESS_RULES.md\n M docs/business/FEATURE_COVERAGE_MATRIX.md\n M docs/business/PERMISSION_MATRIX.md\n M internal/modules/access/postgres/accesssql/models.go\n M internal/modules/agency/postgres/agencysql/models.go\n M internal/modules/delivery/delivery.go\n M internal/modules/delivery/postgres/deliverysql/delivery.sql.go\n M internal/modules/delivery/postgres/deliverysql/models.go\n M internal/modules/delivery/postgres/media.go\n M internal/modules/delivery/postgres/worker.go\n M internal/modules/delivery/providers/objectstore/s3.go\n M internal/modules/delivery/providers/objectstore/s3_test.go\n M internal/modules/identity/postgres/identitysql/models.go\n M internal/modules/live/postgres/livesql/models.go\n M internal/modules/packages/postgres/packagessql/models.go\n M internal/modules/profiles/postgres/profilessql/models.go\n M internal/modules/realtime/gateway.go\n M internal/modules/realtime/postgres/realtimesql/models.go\n M internal/modules/realtime/postgres/realtimesql/realtime.sql.go\n M internal/modules/realtime/postgres/store.go\n M internal/modules/realtime/realtime.go\n M internal/modules/social/postgres/socialsql/models.go\n M internal/modules/social/postgres/store.go\n M internal/modules/wallet/postgres/walletsql/models.go\n M internal/platform/postgres/integration_test.go\n M internal/platform/postgres/package_visuals_integration_test.go\n M internal/platform/postgres/realtime_integration_test.go\n M internal/platform/postgres/room_media_integration_test.go\n M internal/platform/postgres/social_integration_test.go\n M sqlc.yaml\n?? contracts/openapi/fixtures/messenger.json\n?? contracts/openapi/messenger.openapi.json\n?? contracts/openapi/validate_messenger.py\n?? database/migrations/00022_messenger.sql\n?? database/queries/messenger/messenger.sql\n?? docs/architecture/MESSENGER_CALL_EXTENSION_POINTS.md\n?? docs/architecture/MESSENGER_PLAN.md\n?? docs/decisions/0024-private-messenger-phase1.md\n?? internal/modules/messenger/httpapi/handler.go\n?? internal/modules/messenger/httpapi/handler_test.go\n?? internal/modules/messenger/messenger.go\n?? internal/modules/messenger/messenger_test.go\n?? internal/modules/messenger/postgres/messengersql/db.go\n?? internal/modules/messenger/postgres/messengersql/messenger.sql.go\n?? internal/modules/messenger/postgres/messengersql/models.go\n?? internal/modules/messenger/postgres/store.go\n?? internal/platform/postgres/messenger_integration_test.go\n?? tests/integration/messenger_test.go\n"
+    }
+  },
+  "audited_backend_input_sha256": {
+    "contracts/openapi/capabilities.openapi.json": "6f01cf31271b18e940716c74dd97749b1c46c4ec5b55260b87622cf224a1bd5f",
+    "contracts/openapi/common.openapi.json": "f28bdbcbd0e9f8285bf8cd078f3155f1cc5c320edee81ae6067769d7f7f89273",
+    "contracts/openapi/delivery.openapi.json": "f76684ac0b107826ae227f5c9d56608651c2411248771c24aaa733e8e9b1f55a",
+    "contracts/openapi/identity.openapi.json": "a2a3170834685bb1686a8f24013557995771e24a98c4f4aed56796367f3afedb",
+    "contracts/openapi/live.openapi.json": "b36668d50d20d6b366866e1e44491fc6f478ad07b5e39a0bed11233c111b0c8b",
+    "contracts/openapi/messenger.openapi.json": "b3e917b61074082a88ebe0f6d8a6ced197efc8e09711b9f71bb2e8082b691f8c",
+    "contracts/openapi/operational.openapi.json": "60f8819ce40860303213ccaf48ba876e977386867f9f551196d7b3d695874c51",
+    "contracts/openapi/profiles.openapi.json": "4ec7647f25ff6cdc5373465bdff1b68c506501d2707a9491a3ddfe7b8a5b770d",
+    "contracts/openapi/realtime.openapi.json": "fdba13ebefa8d1d924cfad35a17141f8bb48766edc31b009db7495445b05217e",
+    "contracts/openapi/social.openapi.json": "156ea50fea2c70d2c7a421abb33c0d6660f29924a2b9e86b8285e3a6c9f60fe8",
+    "contracts/openapi/wallet.openapi.json": "ffd274340f90f4601d9dc9b3537e24d52f4a7af2d48b6f9eb59881f165b9aa90",
+    "internal/modules/access/httpapi/handler.go": "94f88a73c722c61e9285388234cbd1217318b12dc2ddde872e2ab9cbf3d7d897",
+    "internal/modules/delivery/httpapi/handler.go": "2b448e6452359d261e6bf82baaf77645977b97a2a2d19b02f6cff0bbebdf8c31",
+    "internal/modules/identity/httpapi/handler.go": "f54da5146d1d760974c65bbe8307df6794c513d6d431543580425e9e9407029e",
+    "internal/modules/live/httpapi/handler.go": "f43754fe5294a1cf6baaf974fb7cddf9697db0e3aaa84928260cdaf426788533",
+    "internal/modules/messenger/httpapi/handler.go": "8ebd1a1d9b06d55d74c07f207b5a466e1be09d4a5370e9c73293428fa52ae651",
+    "internal/modules/packages/httpapi/handler.go": "6ba162bb623c5a93fa0dc4bc31e7c5cc670921a4d718d1bbf8fec45ccd1fa32d",
+    "internal/modules/social/httpapi/handler.go": "d14b514291b4151cfda6c72a1bb206406442bc0e1302a8fe6255ab5f1fc67816",
+    "internal/modules/wallet/httpapi/handler.go": "caa3561c91fdc4020807821ead0a858cba8f2e9a9b446b1f682f1107d4511155",
+    "cmd/api/main.go": "081b5bffdec5b3246887485916e89b5ecaf638dcc74c09cb981de16ea0b99713",
+    "internal/platform/httpserver/router.go": "5ee8331f6809178db993c343263a181271c80f7da6bebd9515661c500397382c",
+    "internal/modules/realtime/gateway.go": "69f0072b4a1a3f2f64e29280475e31af44cea54a738f638010d3944901ad64ec"
+  },
+  "completed_at": "2026-12-07T12:01:29.219870+06:00"
+}

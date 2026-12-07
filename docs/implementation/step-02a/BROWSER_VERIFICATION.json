@@ -1,0 +1,46 @@
+{
+  "screenshots": [
+    "screenshots/light-desktop.png",
+    "screenshots/light-mobile.png",
+    "screenshots/dark-desktop.png",
+    "screenshots/dark-mobile.png"
+  ],
+  "retiredRoutes": [
+    {
+      "path": "/tasks",
+      "result": "not found"
+    },
+    {
+      "path": "/apps",
+      "result": "not found"
+    },
+    {
+      "path": "/chats",
+      "result": "not found"
+    },
+    {
+      "path": "/users",
+      "result": "not found"
+    },
+    {
+      "path": "/sign-up",
+      "result": "not found"
+    },
+    {
+      "path": "/otp",
+      "result": "not found"
+    },
+    {
+      "path": "/forgot-password",
+      "result": "not found"
+    },
+    {
+      "path": "/settings",
+      "result": "not found"
+    }
+  ],
+  "errors": [],
+  "apiRequests": [],
+  "url": "http://127.0.0.1:5173/sign-in?redirect=%2F",
+  "title": "Biho Live Admin Console"
+}

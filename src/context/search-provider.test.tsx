@@ -73,7 +73,7 @@ describe('SearchProvider and CommandMenu', () => {
     await expect.element(getByText('Light')).toBeInTheDocument()
     await expect.element(getByText('Dark')).toBeInTheDocument()
     await expect.element(getByText('System')).toBeInTheDocument()
-    await expect.element(getByText('Dashboard')).toBeInTheDocument()
+    await expect.element(getByText('Dashboard')).not.toBeInTheDocument()
   })
 
   it('does not show the dialog content when search is closed', async () => {
@@ -104,31 +104,21 @@ describe('SearchProvider and CommandMenu', () => {
     }
   )
 
-  it('navigates to a top-level route and closes the palette when a nav item is selected', async () => {
+  it('does not expose unsupported feature or account commands', async () => {
     const screen = await renderWithSearchProvider()
-
     await openCommandPalette(screen)
-
-    await userEvent.click(screen.getByText('Tasks'))
-
-    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/tasks' })
-    await expect
-      .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
-      .not.toBeInTheDocument()
-  })
-
-  it('navigates for nested sidebar items (group with sub-items)', async () => {
-    const screen = await renderWithSearchProvider()
-    const { getByPlaceholder, getByRole } = screen
-
-    await openCommandPalette(screen)
-
-    await userEvent.click(getByRole('option', { name: 'Settings Account' }))
-
-    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/settings/account' })
-    await expect
-      .element(getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
-      .not.toBeInTheDocument()
+    for (const label of [
+      'Tasks',
+      'Apps',
+      'Chats',
+      'Users',
+      'Settings Account',
+    ]) {
+      await expect
+        .element(screen.getByText(label, { exact: true }))
+        .not.toBeInTheDocument()
+    }
+    expect(mocks.navigate).not.toHaveBeenCalled()
   })
 
   it('applies theme and closes the palette when a theme command is chosen', async () => {

@@ -1,76 +1,31 @@
-import { clearCookies } from '@/test-utils/cookies'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { useAuthStore } from './auth-store'
 
-async function importAuthStore() {
-  const { useAuthStore } = await import('./auth-store')
-  return useAuthStore
-}
+beforeEach(() => useAuthStore.getState().clearSession())
 
-const sampleUser = {
-  accountNo: 'ACC-1',
-  email: 'user@example.com',
-  role: ['user'],
-  exp: 1_700_000_000,
-}
+describe('in-memory session foundation', () => {
+  it('starts signed out and has no fake account, role or login setters', () => {
+    expect(useAuthStore.getState().session).toBeNull()
+    expect(useAuthStore.getState()).not.toHaveProperty('user')
+    expect(useAuthStore.getState()).not.toHaveProperty('setAccessToken')
+  })
 
-describe('useAuthStore', () => {
-  beforeEach(() => {
-    clearCookies()
+  it('stores no secrets in browser storage and resets on module reload', async () => {
+    const local = vi.spyOn(Storage.prototype, 'setItem')
+    const syntheticSession = {
+      accessToken: 'synthetic-access',
+      refreshToken: 'synthetic-refresh',
+      installationId: 'a'.repeat(32),
+      expiresAt: 1,
+    }
+    useAuthStore.setState({ session: syntheticSession })
+    expect(local).not.toHaveBeenCalled()
+    useAuthStore.getState().clearSession()
+    expect(useAuthStore.getState().session).toBeNull()
     vi.resetModules()
-  })
-
-  it('starts with an empty access token when nothing is persisted', async () => {
-    const useAuthStore = await importAuthStore()
-
-    expect(useAuthStore.getState().auth.accessToken).toBe('')
-    expect(useAuthStore.getState().auth.user).toBeNull()
-  })
-
-  it('persists access token so a new store instance reads it back', async () => {
-    const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('session-token')
-
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
-
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe(
-      'session-token'
-    )
-  })
-
-  it('clears persisted access token when resetAccessToken is used', async () => {
-    const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('to-clear')
-    useAuthStore.getState().auth.resetAccessToken()
-
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
-
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe('')
-  })
-
-  it('updates the signed-in user via setUser', async () => {
-    const useAuthStore = await importAuthStore()
-
-    useAuthStore.getState().auth.setUser({ ...sampleUser })
-
-    expect(useAuthStore.getState().auth.user).toEqual(sampleUser)
-  })
-
-  it('reset clears user and access token and drops persistence', async () => {
-    const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('will-be-cleared')
-    useAuthStore.getState().auth.setUser({ ...sampleUser })
-
-    useAuthStore.getState().auth.reset()
-
-    expect(useAuthStore.getState().auth.user).toBeNull()
-    expect(useAuthStore.getState().auth.accessToken).toBe('')
-
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
-
-    expect(useAuthStoreAfterReload.getState().auth.user).toBeNull()
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe('')
+    const fresh = await import('./auth-store')
+    expect(fresh.useAuthStore.getState().session).toBeNull()
+    expect(local).not.toHaveBeenCalled()
+    local.mockRestore()
   })
 })

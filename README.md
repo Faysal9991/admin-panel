@@ -1,131 +1,77 @@
-# Shadcn Admin Dashboard
+# Biho Live Admin
 
-Admin Dashboard UI crafted with Shadcn and Vite. Built with responsiveness and accessibility in mind.
+Production frontend foundation for the Biho Live V2 administration console.
+Built on the existing React, Vite, TypeScript, TanStack Router/Query/Table,
+Zustand, Tailwind and shadcn/ui project.
 
-![alt text](public/images/shadcn-admin.png)
+## Current boundary
 
-I've been creating dashboard UIs at work and for my personal projects. I always wanted to make a reusable collection of dashboard UI for future projects; and here it is now. While I've created a few custom components, some of the code is directly adapted from ShadcnUI examples.
+Step 02A provides public access information, a closed protected-route boundary,
+in-memory session structure and tested API transport utilities. No real login,
+capability retrieval or business API call is connected. Sign-in intentionally
+remains unavailable. No preview bypass or demo dashboard is exposed.
 
-> This is not a starter project (template) though. I'll probably make one in the future.
+## Local development
 
-## Features
+Use Node 24 to match CI. The tested local Node 22.21.1 also passes the current
+checks. Keep pnpm pinned to 12.23.0 and preserve pnpm-lock.yaml.
+Corepack 0.34.0 cannot launch this pnpm version. Use the verified runner:
 
-- Light/dark mode
-- Responsive
-- Accessible
-- With built-in Sidebar component
-- Global search command
-- 10+ pages
-- Extra custom components
-- RTL support
-
-<details>
-<summary>Customized Components (click to expand)</summary>
-
-This project uses Shadcn UI components, but some have been slightly modified for better RTL (Right-to-Left) support and other improvements. These customized components differ from the original Shadcn UI versions.
-
-If you want to update components using the Shadcn CLI (e.g., `npx shadcn@latest add <component>`), it's generally safe for non-customized components. For the listed customized ones, you may need to manually merge changes to preserve the project's modifications and avoid overwriting RTL support or other updates.
-
-> If you don't require RTL support, you can safely update the 'RTL Updated Components' via the Shadcn CLI, as these changes are primarily for RTL compatibility. The 'Modified Components' may have other customizations to consider.
-
-### Modified Components
-
-- scroll-area
-- sonner
-- separator
-
-### RTL Updated Components
-
-- alert-dialog
-- calendar
-- command
-- dialog
-- dropdown-menu
-- select
-- table
-- sheet
-- sidebar
-- switch
-
-**Notes:**
-
-- **Modified Components**: These have general updates, potentially including RTL adjustments.
-- **RTL Updated Components**: These have specific changes for RTL language support (e.g., layout, positioning).
-- For implementation details, check the source files in `src/components/ui/`.
-- All other Shadcn UI components in the project are standard and can be safely updated via the CLI.
-
-</details>
-
-## Tech Stack
-
-**UI:** [ShadcnUI](https://ui.shadcn.com) (TailwindCSS + RadixUI)
-
-**Build Tool:** [Vite](https://vitejs.dev/)
-
-**Routing:** [TanStack Router](https://tanstack.com/router/latest)
-
-**Type Checking:** [TypeScript](https://www.typescriptlang.org/)
-
-**Linting/Formatting:** [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/)
-
-**Icons:** [Lucide Icons](https://lucide.dev/icons/), [Tabler Icons](https://tabler.io/icons) (Brand icons only)
-
-## Run Locally
-
-Clone the project
-
-```bash
-  git clone https://github.com/satnaing/shadcn-admin.git
+```sh
+npm exec --yes --package=pnpm@12.23.0 -- pnpm dev
+npm exec --yes --package=pnpm@12.23.0 -- pnpm lint
+npm exec --yes --package=pnpm@12.23.0 -- pnpm build
+npm exec --yes --package=pnpm@12.23.0 -- pnpm test
 ```
 
-Go to the project directory
+On a fresh checkout only, install with that same runner and
+`pnpm install --frozen-lockfile`. Browser tests need the matching Playwright
+Chromium headless shell; install with `pnpm exec playwright install chromium --only-shell`.
+Do not reinstall or upgrade existing dependencies to fix unrelated failures.
 
-```bash
-  cd shadcn-admin
-```
+## Public environment
 
-Install dependencies (pnpm 10 or newer)
+See [.env.example](.env.example). VITE_API_BASE_URL may be `/api/v1` (same-origin)
+or an HTTPS API origin with optional `/api/v1`. HTTP is accepted only for explicit
+localhost/127.0.0.1/IPv6-loopback development origins. Empty configuration makes no
+connection and guesses no backend address. No proxy or backend CORS is configured
+by Step 02A; an operator must supply the intended integration arrangement later.
 
-```bash
-  pnpm install
-```
+VITE values are public browser data. Never place database, provider, encryption,
+Google-private, LiveKit, storage or push credentials in them.
 
-Start the server
+## Structure and security
 
-```bash
-  pnpm run dev
-```
+Production code lives in src/. Feature routes stay in src/routes and reusable
+primitives remain in src/components. src/lib/api owns transport, envelope validation,
+number safety and conservative retry behavior. Domain data schemas must be supplied
+by a future reviewed feature adapter; the transport does not invent endpoints.
 
-## Sponsoring this project ❤️
+The numeric guard checks tokens before JSON.parse and accepts only plain safe
+integers. Unsafe int64, fractional and exponent tokens fail closed. It is not a
+lossless parser; a dependency proposal/approval is needed before supporting those
+values. Outbound unsafe numbers and bigint are rejected without coercion.
 
-If you find this project helpful or use this in your own work, consider [sponsoring me](https://github.com/sponsors/satnaing) to support development and maintenance. You can [buy me a coffee](https://buymeacoffee.com/satnaing) as well. Don’t worry, every penny helps. Thank you! 🙏
+There is no token persistence. Protected access is unconditionally denied until
+real authentication and effective authority are implemented. Requests default to
+no retries; explicitly opted-in transient GET/HEAD retries are bounded. Mutations
+cannot opt into retries. No backend integration occurs at startup.
 
-For questions or sponsorship inquiries, feel free to reach out at [satnaingdev@gmail.com](mailto:satnaingdev@gmail.com).
+## Documentation and preserved examples
 
-### Current Sponsors
+- Step 01: [audit package](docs/audit/step-01/README.md).
+- Step 02A: [implementation and acceptance](docs/implementation/step-02a/README.md).
+- Original feature patterns: [archived examples](examples/shadcn-admin/README.md).
 
-<table>
-  <tr>
-    <td align="center" width="140">
-      <a href="https://www.shadcnblocks.com/admin-dashboard">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/shadcnblocks-white.svg">
-          <img src=".github/assets/sponsors/shadcnblocks.svg" alt="" height="64">
-        </picture>
-        <br>
-        <b>Shadcnblocks</b>
-      </a>
-    </td>
-    <td align="center" width="140">
-      <a href="mailto:satnaingdev@gmail.com?subject=shadcn-admin%20sponsorship">Your logo here</a>
-    </td>
-  </tr>
-</table>
+Archived examples are outside the application, production routing, typecheck,
+active test discovery and lint scope. Their fake identities/data/authentication
+must never be imported into production. Original example tests remain archived.
 
-## Author
+## Attribution and license
 
-Crafted with 🤍 by [@satnaing](https://github.com/satnaing)
+Based on [shadcn-admin](https://github.com/satnaing/shadcn-admin) by
+[satnaing](https://github.com/satnaing), under the [MIT License](LICENSE).
+The original [upstream README](examples/shadcn-admin/UPSTREAM_README.md), notices,
+source examples and repository LICENSE are retained.
 
-## License
-
-Licensed under the [MIT License](https://choosealicense.com/licenses/mit/)
+# admin-panel

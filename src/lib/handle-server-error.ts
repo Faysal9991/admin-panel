@@ -1,29 +1,11 @@
-import { AxiosError } from 'axios'
 import { toast } from 'sonner'
+import { ApiError, errorMessage } from '@/lib/api/error'
 
 export function handleServerError(error: unknown) {
-  if (import.meta.env.DEV) {
-    // eslint-disable-next-line no-console
-    console.log(error)
-  }
-
-  let errMsg = 'Something went wrong!'
-
-  if (
-    error &&
-    typeof error === 'object' &&
-    'status' in error &&
-    Number(error.status) === 204
-  ) {
-    errMsg = 'No content.'
-  }
-
-  if (error instanceof AxiosError) {
-    const title = error.response?.data?.title
-    if (typeof title === 'string' && title.length > 0) {
-      errMsg = title
-    }
-  }
-
-  toast.error(errMsg)
+  if (error instanceof ApiError && error.kind === 'cancelled') return
+  const reference =
+    error instanceof ApiError && error.requestId
+      ? ` Reference: ${error.requestId}.`
+      : ''
+  toast.error(`${errorMessage(error)}${reference}`)
 }
